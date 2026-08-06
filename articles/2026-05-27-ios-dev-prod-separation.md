@@ -25,7 +25,7 @@ draft: false
 
 Xcode > Project > Build Settings で、構成ごとに値を設定する。
 
-```
+```text
 // Debug
 PRODUCT_BUNDLE_IDENTIFIER = com.example.app.dev
 
@@ -37,7 +37,7 @@ PRODUCT_BUNDLE_IDENTIFIER = com.example.app
 
 ターゲットの Build Settings では `$(inherited)` で継承する。
 
-```
+```text
 PRODUCT_BUNDLE_IDENTIFIER = $(inherited)
 PRODUCT_NAME = D-$(TARGET_NAME)                       // Debug のみ
 INFOPLIST_KEY_CFBundleDisplayName = [D]$(inherited)   // Debug のみ
@@ -47,7 +47,7 @@ INFOPLIST_KEY_CFBundleDisplayName = [D]$(inherited)   // Debug のみ
 
 Info.plist や Entitlements を分ける場合、ファイル自体を構成ごとに用意する。
 
-```
+```text
 App/
 ├── Info.plist           # Release
 ├── Info.dev.plist       # Debug
@@ -57,7 +57,7 @@ App/
 
 ターゲット Build Settings で構成ごとに切り替える。
 
-```
+```text
 // Debug
 INFOPLIST_FILE = App/Info.dev.plist
 CODE_SIGN_ENTITLEMENTS = App/App.dev.entitlements
@@ -81,7 +81,7 @@ let urlScheme = "myapp"
 
 WidgetExtension などは親アプリと同様に分離する。
 
-```
+```text
 // Extension の Bundle ID
 PRODUCT_BUNDLE_IDENTIFIER = $(inherited).WidgetExtension
 // → Debug:   com.example.app.dev.WidgetExtension
@@ -94,7 +94,7 @@ PRODUCT_BUNDLE_IDENTIFIER = $(inherited).WidgetExtension
 
 Build Settings に直書きするより保守しやすい。
 
-```
+```text
 // Config/Debug.xcconfig
 PRODUCT_BUNDLE_IDENTIFIER = com.example.app.dev
 APP_DISPLAY_NAME = [D]MyApp
