@@ -20,7 +20,7 @@ macOS の dotfiles を chezmoi で管理している。ここ最近で固まっ�
 
 リポジトリは ghq 配下に置いていて、レイアウトはこんな感じ:
 
-```
+```text
 dotfiles/
 ├── .chezmoiroot                 # → "chezmoi" を指す
 └── chezmoi/
@@ -190,7 +190,7 @@ yashiki が JSON で吐く state stream を bridge スクリプトで購読し�
 
 `sketchybar/plugins/yashiki_bridge.sh` を常駐させて、`yashiki subscribe --snapshot --filter tags,focus,window,mode` を購読する。受け取ったイベントに応じて sketchybar 側でカスタムイベントを叩く:
 
-```
+```text
 yashiki_workspace_change  OUTPUT_{id}_ACTIVE_TAGS=...
                           OUTPUT_{id}_OCCUPIED_TAGS=...
                           OUTPUT_{id}_TAG_APPS_{1..10}=app1,app2,...

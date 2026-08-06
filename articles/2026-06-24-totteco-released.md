@@ -37,7 +37,7 @@ https://totteco.pages.dev/
 
 そこで `AVCaptureVideoDataOutput` の sample buffer を broadcaster で複数 consumer に配信する作りにした。プレビュー側は `AVCaptureVideoPreviewLayer` を使わず、生バッファは `AVSampleBufferDisplayLayer` に、フィルタ付きは `CIContext` を通したレイヤに流す。
 
-```
+```text
 AVCaptureVideoDataOutput
   └─ DefaultSampleBufferBroadcaster
         ├─ SampleBufferPreview     (AVSampleBufferDisplayLayer)
@@ -68,7 +68,7 @@ AVCaptureVideoDataOutput
 
 パッケージは SwiftPM で 5 ターゲットに割って依存方向を強制している:
 
-```
+```text
 TottecoModels    (SwiftData モデル, DTO)
    └─ TottecoShared      (色定義, AppStorage キー, 共通 UI)
           └─ TottecoServices  (AVFoundation, CoreImage, VisionKit)

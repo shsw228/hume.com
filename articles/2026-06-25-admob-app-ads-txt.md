@@ -22,7 +22,7 @@ IAB の app-ads.txt 仕様では、ルートドメインの判定に [Public Suf
 
 仕様上、複数パートの公開サフィックスでは「公開サフィックスの直前のサブドメイン 1 つ」をルートとしてクロールする。`pages.dev` が公開サフィックスなので、デベロッパー URL が `https://totteco.pages.dev` なら、クローラは:
 
-```
+```text
 https://totteco.pages.dev/app-ads.txt
 ```
 
@@ -32,13 +32,13 @@ https://totteco.pages.dev/app-ads.txt
 
 サイトは Astro。`public/` 配下はビルドで `dist/` のルートにそのままコピーされるので、置き場所は次の 1 箇所:
 
-```
+```text
 web/public/app-ads.txt
 ```
 
 中身は AdMob 管理画面の「アプリ → app-ads.txt」に出るコピペ用の行。1 ネットワーク（AdMob のみ）ならこれだけ:
 
-```
+```text
 google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
 ```
 

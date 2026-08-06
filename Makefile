@@ -6,17 +6,36 @@
 #   make preview          # localhost:4321 で dev server 起動 + ブラウザ自動オープン
 #   make preview NO_OPEN=1 # ブラウザを開かない
 #   HUME_PRESS=/path/to/hume-press make preview  # 実装側のパスを上書き
+#   make new              # 対話形式で記事を生成し post/<slug> ブランチを作る
+#   make lint             # frontmatter と Markdown を検査（CI と同じもの）
+#   make pr               # lint → コミット → push → PR 作成
 
 HUME_COM   := $(CURDIR)
 HUME_PRESS ?= $(HUME_COM)/../hume-press
 ASTRO_ARGS := $(if $(NO_OPEN),,--open)
 
+# CI (.github/workflows/lint.yml) と同じ版を使う。上げるときは両方直す。
+MARKDOWNLINT := markdownlint-cli2@0.23.2
+
 .DEFAULT_GOAL := preview
 
-.PHONY: preview deps
+.PHONY: preview deps new lint pr
 
 preview: deps
 	cd $(HUME_PRESS) && ARTICLES_DIR=$(HUME_COM)/articles npm run dev -- $(ASTRO_ARGS)
+
+# 新しい記事の原稿を対話形式で生成する。
+new:
+	@$(HUME_COM)/scripts/new-article.sh
+
+# CI で走るものと同じ。frontmatter が先（こちらの方が指摘が具体的）。
+lint:
+	@node $(HUME_COM)/scripts/lint-articles.mjs
+	@npx --yes $(MARKDOWNLINT)
+
+# 記事を PR にする。lint が落ちたらここで止まる。
+pr: lint
+	@$(HUME_COM)/scripts/submit-article.sh
 
 deps:
 	@if [ ! -d $(HUME_PRESS) ]; then \
