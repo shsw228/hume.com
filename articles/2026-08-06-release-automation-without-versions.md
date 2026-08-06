@@ -3,7 +3,7 @@ title: バージョン番号を人が打たないリリース自動化
 description: Chrome 拡張のリリースまわりを GitHub Actions と git-cliff で自動化した。人が判断するのは「リリース PR をマージするか」の一点だけになる。動かして初めて出た 5 つの失敗も込みで。
 pubDate: 2026-08-06
 tags: [GitHub Actions, CI, Rust, Chrome拡張]
-draft: true
+draft: false
 ---
 
 Chrome 拡張のリポジトリで、リリースまわりを一通り自動化した。目標はひとつだけ。
