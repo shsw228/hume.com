@@ -1,0 +1,66 @@
+name: Lint
+
+# 記事を main に入れる前に落とす。deploy.yml は main への push で走るので、
+# ここで止まらなかったものは配信まで行く。
+
+on:
+  # PR 側は paths で絞らない。required status check にしているので、絞ると
+  # 対象外のファイルだけを触った PR で check が永久に報告されずマージできなくなる。
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - 'articles/**'
+  workflow_dispatch:
+
+concurrency:
+  group: lint-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # ジョブ名がそのまま required status check の context になるので ASCII のままにする。
+  markdown:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      # 指摘は ::error / ::warning で出るので、PR の該当行に注釈が付く。
+      - name: frontmatter とファイル名
+        run: node scripts/lint-articles.mjs
+
+      - name: markdownlint
+        run: npx --yes markdownlint-cli2@0.23.2
+
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout articles
+        uses: actions/checkout@v4
+        with:
+          path: hume.com
+
+      - name: Checkout implementation
+        uses: actions/checkout@v4
+        with:
+          repository: shsw228/hume-press
+          path: hume-press
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: hume-press/package-lock.json
+
+      - name: Install dependencies
+        working-directory: hume-press
+        run: npm ci
+
+      # deploy.yml と同じビルド。frontmatter のスキーマ違反や壊れたリンク記法は
+      # ここで初めて出る（astro check がコンテンツも見る）。
+      - name: Build
+        working-directory: hume-press
+        run: npm run build
