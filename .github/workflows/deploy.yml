@@ -59,7 +59,15 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    # Pages 側で deployment_queued が続くことがある。既定の 10 分でアクションが
+    # タイムアウトすると、後始末としてそのデプロイをキャンセルしてしまい、以後
+    # 同じコミットに対する再実行が「Deployment cancelled」で即座に落ちるようになる
+    # （デプロイ ID がコミット SHA なので作り直せない）。待ち時間を伸ばして、
+    # そこに入り込まないようにする。
+    timeout-minutes: 30
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          timeout: 1200000 # 20 分（既定は 10 分）
