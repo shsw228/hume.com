@@ -4,8 +4,9 @@
 #
 #   scripts/submit-article.sh      # または make pr
 #
-# post/<slug> ブランチにいることを前提に、未コミットの記事をコミットして push し、
-# PR を作る。既に PR があれば何もしない（追記は普通に commit + push すればいい）。
+# cms/articles/<日付>-<slug> ブランチにいることを前提に、未コミットの記事をコミットして push し、
+# draft PR を作る。既に PR があれば何もしない（追記は普通に commit + push すればいい）。
+# ブランチ名とラベルを Web エディタ（Sveltia CMS）に合わせているので、CMS の下書き一覧に出る。
 #
 # lint は Makefile 側（make pr）で先に走らせている。CI でも同じものが走る。
 
@@ -18,9 +19,9 @@ command -v gh >/dev/null 2>&1 || { echo "gh コマンドが要ります。" >&2;
 
 BRANCH="$(git branch --show-current)"
 case "$BRANCH" in
-  post/*) ;;
+  cms/articles/*) ;;
   *)
-    echo "post/<slug> ブランチで実行してください（今は ${BRANCH}）。" >&2
+    echo "cms/articles/<日付>-<slug> ブランチで実行してください（今は ${BRANCH}）。" >&2
     echo "make new でブランチごと作れます。" >&2
     exit 1
     ;;
@@ -46,7 +47,7 @@ COUNT="$(printf '%s\n' "$ARTICLES" | wc -l | tr -d ' ')"
 if [ "$COUNT" = "1" ]; then
   TITLE="$(awk '/^title: /{sub(/^title: /,""); print; exit}' "$ARTICLES")"
 else
-  TITLE="${BRANCH#post/}"
+  TITLE="${BRANCH#cms/articles/}"
 fi
 
 if [ -n "$(git status --porcelain articles/)" ]; then
@@ -75,4 +76,4 @@ BODY=$(printf '%s\n' \
   "" \
   "${DRAFTS:+> draft: true のまま入っている記事があります（マージしても配信されません）。}")
 
-gh pr create --base main --head "$BRANCH" --title "[docs] ${TITLE}" --body "$BODY"
+gh pr create --base main --head "$BRANCH" --draft --label sveltia-cms/draft --title "[docs] ${TITLE}" --body "$BODY"

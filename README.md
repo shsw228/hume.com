@@ -17,7 +17,7 @@
 ## 記事を書いて出すまで
 
 ```sh
-make new       # 原稿を生成し post/<slug> ブランチを作る
+make new       # 原稿を生成し cms/articles/<日付>-<slug> ブランチを作る
 make preview   # 表示を確認する
 make lint      # CI と同じ検査
 make pr        # コミット + push + PR 作成
@@ -29,6 +29,7 @@ make pr        # コミット + push + PR 作成
 - 下書きは「PR がマージされていない状態」。マージすると公開される（生成物は `draft: false`）。
 - 既存ファイルは上書きしない。`NO_OPEN=1` でエディタ自動起動を、`NO_BRANCH=1` でブランチ作成を抑止。
 - `main` にいて作業ツリーが綺麗なときだけブランチを作る。判断が要る状態では作らずに知らせる。
+- `make pr` はブランチ名とラベル（`sveltia-cms/draft`）を Web エディタに合わせた draft PR を作るので、CMS の下書き一覧にも出る。続きを CMS で書いて「公開」してよい。CLI からマージするなら先に `gh pr ready`。
 
 ## ブラウザから書く
 

@@ -68,8 +68,9 @@ echo "作成しました: $OUT"
 
 # 記事は PR 経由で入れるので、原稿と同時に作業ブランチも作る（NO_BRANCH=1 で抑止）。
 # main にいて、かつ作業ツリーが綺麗なときだけ。判断が要る状況では触らない。
+# ブランチ名は Web エディタ（Sveltia CMS）の下書きと同じ形にして、CMS の下書き一覧にも出す。
 if [ "${NO_BRANCH:-0}" != "1" ] && command -v git >/dev/null 2>&1; then
-  BRANCH="post/${SLUG}"
+  BRANCH="cms/articles/${DATE}-${SLUG}"
   CURRENT="$(git -C "$ROOT" branch --show-current 2>/dev/null || true)"
   if [ "$CURRENT" != "main" ]; then
     echo "ブランチは作りませんでした（main ではなく ${CURRENT} にいます）。"
