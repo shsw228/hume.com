@@ -6,7 +6,7 @@
 #   make preview          # localhost:4321 で dev server 起動 + ブラウザ自動オープン
 #   make preview NO_OPEN=1 # ブラウザを開かない
 #   HUME_PRESS=/path/to/hume-press make preview  # 実装側のパスを上書き
-#   make new              # 対話形式で記事を生成し post/<slug> ブランチを作る
+#   make new              # 対話形式で記事を生成し cms/articles/<日付>-<slug> ブランチを作る
 #   make lint             # frontmatter と Markdown を検査（CI と同じもの）
 #   make pr               # lint → コミット → push → PR 作成
 
