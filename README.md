@@ -26,7 +26,7 @@ make pr        # コミット + push + PR 作成
 `make new` は slug / タイトル / 説明 / タグ / 日付 を順に聞き、`templates/article.md` から `articles/YYYY-MM-DD-slug.md` を作る。
 
 - 日付は Enter で今日。
-- 生成物は `draft: true`。公開準備ができたら `false` にする。
+- 下書きは「PR がマージされていない状態」。マージすると公開される（生成物は `draft: false`）。
 - 既存ファイルは上書きしない。`NO_OPEN=1` でエディタ自動起動を、`NO_BRANCH=1` でブランチ作成を抑止。
 - `main` にいて作業ツリーが綺麗なときだけブランチを作る。判断が要る状態では作らずに知らせる。
 
@@ -49,7 +49,7 @@ make pr        # コミット + push + PR 作成
 | markdownlint | Markdown の構造。設定は `.markdownlint-cli2.jsonc`（行長と表の体裁は見ない） |
 | 実装側でのビルド | hume-press を checkout して `npm run build`。zod スキーマ違反や壊れた記法はここで出る |
 
-`draft: true` は指摘として出るが、エラーにはしない。
+`draft: true`（main に入っても表示しない）は指摘として出るが、エラーにはしない。普段は使わない。
 
 ## ローカルプレビュー
 

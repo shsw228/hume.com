@@ -4,7 +4,7 @@ description: {{DESCRIPTION}}
 pubDate: {{DATE}}
 # updatedDate: {{DATE}}   # 更新したとき任意で入れる
 tags: [{{TAGS}}]
-draft: true               # 公開する準備ができたら false にする
+draft: false              # PR をマージすると公開。main に入れても隠したいときだけ true
 ---
 
 ## はじめに
