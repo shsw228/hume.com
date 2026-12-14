@@ -43,6 +43,15 @@ const parseFrontmatter = (text, file) => {
   for (let i = 1; i < end; i += 1) {
     const raw = lines[i];
     if (raw.trim() === "" || raw.trimStart().startsWith("#")) continue;
+    // ブロック形式の配列（Web エディタはタグをこの形で書く）は 1 行の [A, B] に寄せて扱う。
+    const item = /^\s+-\s*(.*)$/.exec(raw);
+    const last = [...fields.values()].at(-1);
+    if (item && last && (last.value === "" || last.block)) {
+      last.items = [...(last.items ?? []), item[1].replace(/\s+#.*$/, "").trim()];
+      last.value = `[${last.items.join(", ")}]`;
+      last.block = true;
+      continue;
+    }
     const match = /^([A-Za-z][\w-]*):\s*(.*)$/.exec(raw);
     if (!match) {
       report("error", file, i + 1, `frontmatter として読めない行: ${raw}`);
@@ -137,7 +146,7 @@ const checkArticle = (path, knownTags) => {
   if (tags) {
     const list = parseTags(tags.value);
     if (list === null) {
-      report("error", file, tags.line, "tags は [A, B] の 1 行で書いてください");
+      report("error", file, tags.line, "tags は [A, B] か、1 行 1 つの - A 形式で書いてください");
     } else if (list.length === 0) {
       report("error", file, tags.line, "tags が空です");
     } else {

@@ -30,6 +30,15 @@ make pr        # コミット + push + PR 作成
 - 既存ファイルは上書きしない。`NO_OPEN=1` でエディタ自動起動を、`NO_BRANCH=1` でブランチ作成を抑止。
 - `main` にいて作業ツリーが綺麗なときだけブランチを作る。判断が要る状態では作らずに知らせる。
 
+## ブラウザから書く
+
+`https://shsw228.github.io/hume.com/admin/` の Web エディタ（[Sveltia CMS](https://github.com/sveltia/sveltia-cms)、設定は hume-press の `public/admin/config.yml`）でも書ける。
+
+- ログインは「Sign In with GitHub」。GitHub App（hume.com だけにインストール、Contents / Pull requests のみ）を、Cloudflare Workers 上の [sveltia-cms-auth](https://github.com/sveltia/sveltia-cms-auth)（`https://sveltia-cms-auth.shsw228.workers.dev`）が仲介する。トークンは 8 時間で失効し自動更新される。
+- 保存すると記事ごとに `cms/articles/<slug>` ブランチと PR ができる。ステータスを Ready にして「公開」でマージ。
+- 画像はドラッグ＆ドロップで `articles/images/<記事のファイル名>/` に WebP で入り、本文からは `./images/...` で参照される。
+- slug（= ファイル名と URL）は作成時にスラッグ欄で `YYYY-MM-DD-英小文字` に直す。タイトルが日本語だと日付だけになる。
+
 ## 検査
 
 `make lint` と CI（`lint.yml`）で同じものが走る。

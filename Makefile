@@ -14,7 +14,7 @@ HUME_COM   := $(CURDIR)
 HUME_PRESS ?= $(HUME_COM)/../hume-press
 ASTRO_ARGS := $(if $(NO_OPEN),,--open)
 
-# CI (.github/workflows/lint.yml) と同じ版を使う。上げるときは両方直す。
+# CI (.github/workflows/lint.yml, deploy.yml) と同じ版を使う。上げるときは全部直す。
 MARKDOWNLINT := markdownlint-cli2@0.23.2
 
 .DEFAULT_GOAL := preview
