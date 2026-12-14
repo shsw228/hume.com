@@ -38,7 +38,7 @@ dotfiles/
 
 デスクトップ側は yashiki (タイル WM) + sketchybar (Lua で組んだバー) + JankyBorders (フォーカス枠) の三本立て。これらを `run_onchange_*` 経由でインストールから常駐起動までまとめてやる構成にしている。
 
-![yashiki でタイル配置したウィンドウと sketchybar の見た目](https://i.imgur.com/sqcUAj5.png)
+![yashiki でタイル配置したウィンドウと sketchybar の見た目](./images/2026-06-15-macos-dotfiles-current-architecture/yashiki-sketchybar.webp)
 
 ## chezmoi の運用
 
