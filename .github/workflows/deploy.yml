@@ -37,6 +37,13 @@ jobs:
           cache: 'npm'
           cache-dependency-path: hume-press/package-lock.json
 
+      # 管理者は required check を待たずにマージできる（Web エディタの「公開」もそう）ので、ここでも止める。
+      - name: Lint articles
+        working-directory: hume.com
+        run: |
+          node scripts/lint-articles.mjs
+          npx --yes markdownlint-cli2@0.23.2
+
       - name: Install dependencies
         working-directory: hume-press
         run: npm ci
